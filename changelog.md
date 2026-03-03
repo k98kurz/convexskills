@@ -5,7 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## This fork
+
+- Replaced most references to Claude with OpenCode; renamed some files
+- Removed some random cruft that was not useful for OpenCode (e.g. svg files, `.DS_Store` file, etc)
+
+## [Unreleased -- upstream]
 
 ### Changed
 

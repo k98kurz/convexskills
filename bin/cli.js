@@ -33,7 +33,7 @@ const SKILLS = {
 };
 
 const TARGET_ALIASES = new Map([
-  ["claude", ".claude/skills"],
+  ["opencode", ".opencode/skills"],
   ["codex", ".codex/skills"],
   ["agents", ".agents/skills"],
 ]);
@@ -47,15 +47,15 @@ USAGE:
 
 COMMANDS:
   list                    List all available skills
-  install <skill>         Install a skill to .claude/skills/
-  install-all             Install all skills to .claude/skills/
+  install <skill>         Install a skill to .opencode/skills/
+  install-all             Install all skills to .opencode/skills/
   install-templates       Install template files to your project
   path <skill>            Print the path to a skill file
   show <skill>            Print a skill's content
 
 OPTIONS:
   --dir <path>            Target directory (default: current directory)
-  --target <name|path>     Install target: claude, codex, agents, or a path
+  --target <name|path>     Install target: opencode, codex, agents, or a path
   --link                  Symlink SKILL.md instead of copying
   --help, -h              Show this help message
 
@@ -92,7 +92,7 @@ function ensureDir(dirPath) {
 
 function resolveTargetSkillsDir(targetDir, target) {
   if (!target) {
-    return join(targetDir, ".claude", "skills");
+    return join(targetDir, ".opencode", "skills");
   }
 
   const alias = TARGET_ALIASES.get(target);
@@ -150,15 +150,15 @@ function installAllSkills(targetSkillsDir, useSymlink) {
 function installTemplates(targetDir) {
   const templatesDir = join(packageRoot, "templates");
 
-  // Install CLAUDE.md template
-  const claudeTemplate = join(templatesDir, "CLAUDE.md");
-  if (existsSync(claudeTemplate)) {
-    const targetClaude = join(targetDir, "CLAUDE.md");
-    if (!existsSync(targetClaude)) {
-      copyFileSync(claudeTemplate, targetClaude);
-      console.log(`Installed CLAUDE.md template`);
+  // Install OPENCODE.md template
+  const opencodeTemplate = join(templatesDir, "OPENCODE.md");
+  if (existsSync(opencodeTemplate)) {
+    const targetOpencode = join(targetDir, "OPENCODE.md");
+    if (!existsSync(targetOpencode)) {
+      copyFileSync(opencodeTemplate, targetOpencode);
+      console.log(`Installed OPENCODE.md template`);
     } else {
-      console.log(`Skipping CLAUDE.md (already exists)`);
+      console.log(`Skipping OPENCODE.md (already exists)`);
     }
   }
 
@@ -168,7 +168,7 @@ function installTemplates(targetDir) {
     const templates = readdirSync(skillTemplatesDir).filter((f) =>
       f.endsWith(".md"),
     );
-    const targetSkillsDir = join(targetDir, ".claude", "skills");
+    const targetSkillsDir = join(targetDir, ".opencode", "skills");
 
     ensureDir(targetSkillsDir);
 

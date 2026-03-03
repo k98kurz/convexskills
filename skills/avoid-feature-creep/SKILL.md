@@ -131,7 +131,7 @@ Saying no to features is a skill. Here are templates:
 **To yourself:**
 > "Is this scratching my own itch or solving a real user problem? Would I bet the release date on this?"
 
-**To AI agents (Claude, Opus, Codex, Ralph, Cursor):**
+**To AI agents (OpenCode, Claude, Opus, Codex, Ralph, Cursor):**
 > "Stop. Before we add this feature, answer: Does this solve the core user problem we defined at the start of this session? If not, add it to a DEFERRED.md file and stay focused on the current scope."
 
 When working with AI coding agents:
@@ -228,7 +228,7 @@ Create a single source of truth for scope decisions:
 |------|---------|--------|----------|-----------|-----------|
 | 2025-01-15 | Add export to PDF | PM | Deferred v2 | Not core to MVP | Would delay launch 2 weeks |
 | 2025-01-16 | Dark mode | User feedback | Approved | User research shows demand | Removed social sharing |
-| 2025-01-17 | Add caching layer | Claude | Deferred | Premature optimization | Stay focused on core feature |
+| 2025-01-17 | Add caching layer | OpenCode | Deferred | Premature optimization | Stay focused on core feature |
 | 2025-01-17 | Refactor to hooks | Cursor | Rejected | Works fine as is | Technical scope creep |
 ```
 

@@ -48,7 +48,7 @@ convex-skills install-all --target agents
 # Symlink SKILL.md files instead of copying
 convex-skills install-all --target agents --link
 
-# Install templates (CLAUDE.md + skill templates)
+# Install templates (OPENCODE.md + skill templates)
 convex-skills install-templates
 ```
 
@@ -75,12 +75,12 @@ console.log(listSkills());
 const content = getSkill("convex-best-practices");
 ```
 
-### Claude Code (from local clone)
+### OpenCode (from local clone)
 
 ```bash
 git clone https://github.com/waynesutton/convexskills.git
 cd convexskills
-# Point Claude Code to this directory
+# Point OpenCode to this directory
 ```
 
 ### Codex
@@ -108,7 +108,7 @@ convex-skills install-all --target agents --link
 
 ### OpenCode
 
-OpenCode discovers skills from `~/.claude/skills/<name>/SKILL.md` automatically. See OpenCode Skills docs for more details.
+OpenCode discovers skills from `~/.opencode/skills/<name>/SKILL.md` automatically. See OpenCode Skills docs for more details.
 
 #### Slash Command
 
@@ -128,7 +128,7 @@ The slash command provides decision trees to route to the appropriate skill base
 
 ### Manual Installation
 
-Copy the desired skill's `SKILL.md` file to your project's `.claude/skills/` directory.
+Copy the desired skill's `SKILL.md` file to your project's `.opencode/skills/` directory.
 
 ## Available Skills
 
@@ -165,15 +165,15 @@ convex-skills/
 ├── command/                  # Slash command definitions (OpenCode)
 │   └── convex.md             # /convex command entrypoint
 ├── templates/                # Templates for forking developers
-│   ├── CLAUDE.md             # Project context template
-│   └── skills/               # Claude Code skill templates
+│   ├── OPENCODE.md           # Project context template
+│   └── skills/               # OpenCode skill templates
 │       ├── dev.md            # Full-stack development practices
 │       ├── help.md           # Problem-solving methodology
 │       └── gitrules.md       # Git safety protocols
-├── .claude/skills/           # Active skills for this repo
+├── .opencode/skills/         # Active skills for this repo
 ├── prds/                     # Planning documents
 ├── AGENTS.md                 # Agent-facing documentation
-├── CLAUDE.md                 # Claude configuration
+├── OPENCODE.md               # OpenCode configuration
 ├── GEMINI.md                 # Gemini CLI integration
 ├── README.md                 # This file
 └── LICENSE                   # Apache-2.0
@@ -181,21 +181,21 @@ convex-skills/
 
 ## Templates for Forking
 
-When you fork this repository, you can copy the templates to set up Claude Code skills for your project:
+When you fork this repository, you can copy the templates to set up OpenCode skills for your project:
 
 ```bash
 # Copy skill templates to your project
-cp -r templates/skills/* .claude/skills/
+cp -r templates/skills/* .opencode/skills/
 
 # Or copy specific skills
-cp templates/skills/dev.md .claude/skills/
-cp templates/skills/help.md .claude/skills/
-cp templates/skills/gitrules.md .claude/skills/
+cp templates/skills/dev.md .opencode/skills/
+cp templates/skills/help.md .opencode/skills/
+cp templates/skills/gitrules.md .opencode/skills/
 ```
 
 | Template                                                     | Description                                  |
 | ------------------------------------------------------------ | -------------------------------------------- |
-| [templates/CLAUDE.md](templates/CLAUDE.md)                   | Project context template for Convex projects |
+| [templates/OPENCODE.md](templates/OPENCODE.md)               | Project context template for Convex projects |
 | [templates/skills/dev.md](templates/skills/dev.md)           | Full-stack development practices             |
 | [templates/skills/help.md](templates/skills/help.md)         | Problem-solving methodology                  |
 | [templates/skills/gitrules.md](templates/skills/gitrules.md) | Git safety protocols                         |
@@ -296,7 +296,7 @@ Additional resources
 ## AI Integration Files
 
 - `AGENTS.md` - Agent-facing documentation
-- `CLAUDE.md` - Claude configuration for Convex projects
+- `OPENCODE.md` - OpenCode configuration for Convex projects
 - `GEMINI.md` - Gemini CLI integration for Convex projects
 
 ## License

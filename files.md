@@ -7,7 +7,7 @@ Brief description of each file in the repository.
 | File              | Description                                                      |
 | ----------------- | ---------------------------------------------------------------- |
 | `AGENTS.md`       | Agent context with Convex docs index and retrieval-led reasoning |
-| `CLAUDE.md`       | Claude Code project context (mirrors AGENTS.md)                  |
+| `OPENCODE.md`    | OpenCode project context (mirrors AGENTS.md)                     |
 | `CONTRIBUTING.md` | Contribution guidelines                                          |
 | `GEMINI.md`       | Gemini CLI integration with llms.txt reference                   |
 | `LICENSE`         | Apache-2.0 license                                               |
@@ -51,15 +51,15 @@ Templates for developers to copy when forking.
 
 | File                 | Description                                  |
 | -------------------- | -------------------------------------------- |
-| `CLAUDE.md`          | Project context template for Convex projects |
+| `OPENCODE.md`       | Project context template for Convex projects |
 | `skills/README.md`   | Installation guide for skill templates       |
 | `skills/dev.md`      | Full-stack development practices template    |
 | `skills/help.md`     | Problem-solving methodology template         |
 | `skills/gitrules.md` | Git safety protocols template                |
 
-## Claude Skills Directory (`.claude/skills/`)
+## OpenCode Skills Directory (`.opencode/skills/`)
 
-Active Claude Code skills for this repository.
+Active OpenCode skills for this repository.
 
 | File          | Description                       |
 | ------------- | --------------------------------- |
@@ -83,8 +83,8 @@ Product requirement documents and planning.
 
 | File                                          | Description                                   |
 | --------------------------------------------- | --------------------------------------------- |
-| `CLAUDE-MD-STRATEGY.md`                       | Strategy for CLAUDE.md templates              |
-| `CLAUDE-MD-STRATEGY_1.md`                     | Alternate strategy document                   |
+| `OPENCODE-MD-STRATEGY.md`                     | Strategy for OPENCODE.md templates            |
+| `OPENCODE-MD-STRATEGY_1.md`                   | Alternate strategy document                   |
 | `convex-skills-updates-plan.md`               | Build guide and maintenance plan              |
 | `create-convex-opencode-integration.md`       | OpenCode integration spec                     |
 | `future-skills-exploration.md`                | Future skills roadmap                         |

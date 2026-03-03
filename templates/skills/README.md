@@ -1,21 +1,21 @@
-# Claude Code Skills Templates
+# OpenCode Skills Templates
 
-These are template skills for Claude Code (claude.ai/code). Copy them to your project's `.claude/skills/` directory and customize as needed.
+These are template skills for OpenCode. Copy them to your project's `.opencode/skills/` directory and customize as needed.
 
 ## Installation
 
 1. Create the skills directory in your project:
 
 ```bash
-mkdir -p .claude/skills
+mkdir -p .opencode/skills
 ```
 
 2. Copy the skills you want:
 
 ```bash
-cp templates/skills/dev.md .claude/skills/
-cp templates/skills/help.md .claude/skills/
-cp templates/skills/gitrules.md .claude/skills/
+cp templates/skills/dev.md .opencode/skills/
+cp templates/skills/help.md .opencode/skills/
+cp templates/skills/gitrules.md .opencode/skills/
 ```
 
 3. Customize each skill for your project's needs.
@@ -44,9 +44,9 @@ cp templates/skills/gitrules.md .claude/skills/
 - Generally keep as-is (safety rules are universal)
 - Add project-specific branch protection rules if needed
 
-## Usage with Claude Code
+## Usage with OpenCode
 
-Once installed, Claude Code will automatically use these skills when working in your project. You can also reference them explicitly:
+Once installed, OpenCode will automatically use these skills when working in your project. You can also reference them explicitly:
 
 ```
 Use the dev skill for this task
@@ -55,5 +55,5 @@ Follow gitrules before any git operation
 
 ## References
 
-- Claude Code documentation: https://docs.anthropic.com/en/docs/claude-code
+- OpenCode documentation: https://opencode.ai/docs
 - Convex documentation: https://docs.convex.dev/

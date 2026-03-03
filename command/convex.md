@@ -338,7 +338,7 @@ convex-skills install convex-functions
 convex-skills list
 ```
 
-Or install skills manually by copying from `skills/` to your project's `.claude/skills/` directory.
+Or install skills manually by copying from `skills/` to your project's `.opencode/skills/` directory.
 
 ## References
 
