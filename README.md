@@ -48,8 +48,8 @@ convex-skills install-all --target agents
 # Symlink SKILL.md files instead of copying
 convex-skills install-all --target agents --link
 
-# Install templates (OPENCODE.md + skill templates)
-convex-skills install-templates
+ # Install templates (CLAUDE.md + OPENCODE.md + skill templates)
+ convex-skills install-templates
 ```
 
 Or use npx without installing:
@@ -75,12 +75,12 @@ console.log(listSkills());
 const content = getSkill("convex-best-practices");
 ```
 
-### OpenCode (from local clone)
+### AI Agents (from local clone)
 
 ```bash
 git clone https://github.com/waynesutton/convexskills.git
 cd convexskills
-# Point OpenCode to this directory
+# Point your AI agent (Claude, OpenCode, etc.) to this directory
 ```
 
 ### Codex
@@ -106,11 +106,17 @@ convex-skills install-all --target agents
 convex-skills install-all --target agents --link
 ```
 
-### OpenCode
+### AI Agent Discovery
 
-OpenCode discovers skills from `~/.opencode/skills/<name>/SKILL.md` automatically. See OpenCode Skills docs for more details.
+Different AI agents have different discovery patterns:
 
-#### Slash Command
+- **Claude**: Discovers skills from `~/.claude/skills/<name>/SKILL.md` automatically
+- **OpenCode**: Discovers skills from `~/.opencode/skills/<name>/SKILL.md` automatically
+- **Codex**: See Codex section below for setup instructions
+
+See your AI agent's documentation for specific details.
+
+#### Slash Command (OpenCode)
 
 This repo includes a `/convex` slash command for OpenCode. Install the command by copying `command/convex.md` to your OpenCode commands directory:
 
@@ -128,7 +134,11 @@ The slash command provides decision trees to route to the appropriate skill base
 
 ### Manual Installation
 
-Copy the desired skill's `SKILL.md` file to your project's `.opencode/skills/` directory.
+Copy the desired skill's `SKILL.md` file to your AI agent's skills directory:
+
+- **Claude**: `.claude/skills/`
+- **OpenCode**: `.opencode/skills/`
+- **Standard path**: `.agents/skills/`
 
 ## Available Skills
 
@@ -162,17 +172,20 @@ convex-skills/
 ├── .codex/                   # Codex integration (symlink skills here)
 │   └── README.md             # Codex setup instructions
 ├── .agents/                  # Standard agent skills path
-├── command/                  # Slash command definitions (OpenCode)
+├── .claude/                  # Claude skills (if using Claude)
+├── .opencode/                # OpenCode skills (if using OpenCode)
+├── command/                  # Slash command definitions
 │   └── convex.md             # /convex command entrypoint
 ├── templates/                # Templates for forking developers
-│   ├── OPENCODE.md           # Project context template
-│   └── skills/               # OpenCode skill templates
+│   ├── CLAUDE.md             # Project context template for Claude
+│   ├── OPENCODE.md           # Project context template for OpenCode
+│   └── skills/               # AI agent skill templates
 │       ├── dev.md            # Full-stack development practices
 │       ├── help.md           # Problem-solving methodology
 │       └── gitrules.md       # Git safety protocols
-├── .opencode/skills/         # Active skills for this repo
 ├── prds/                     # Planning documents
 ├── AGENTS.md                 # Agent-facing documentation
+├── CLAUDE.md                 # Claude configuration
 ├── OPENCODE.md               # OpenCode configuration
 ├── GEMINI.md                 # Gemini CLI integration
 ├── README.md                 # This file
@@ -181,21 +194,23 @@ convex-skills/
 
 ## Templates for Forking
 
-When you fork this repository, you can copy the templates to set up OpenCode skills for your project:
+When you fork this repository, you can copy the templates to set up AI agent skills for your project:
 
 ```bash
 # Copy skill templates to your project
-cp -r templates/skills/* .opencode/skills/
+cp -r templates/skills/* .claude/skills/    # For Claude
+cp -r templates/skills/* .opencode/skills/  # For OpenCode
 
 # Or copy specific skills
-cp templates/skills/dev.md .opencode/skills/
-cp templates/skills/help.md .opencode/skills/
-cp templates/skills/gitrules.md .opencode/skills/
+cp templates/skills/dev.md .claude/skills/
+cp templates/skills/help.md .claude/skills/
+cp templates/skills/gitrules.md .claude/skills/
 ```
 
 | Template                                                     | Description                                  |
 | ------------------------------------------------------------ | -------------------------------------------- |
-| [templates/OPENCODE.md](templates/OPENCODE.md)               | Project context template for Convex projects |
+| [templates/CLAUDE.md](templates/CLAUDE.md)                   | Project context template for Claude          |
+| [templates/OPENCODE.md](templates/OPENCODE.md)               | Project context template for OpenCode        |
 | [templates/skills/dev.md](templates/skills/dev.md)           | Full-stack development practices             |
 | [templates/skills/help.md](templates/skills/help.md)         | Problem-solving methodology                  |
 | [templates/skills/gitrules.md](templates/skills/gitrules.md) | Git safety protocols                         |

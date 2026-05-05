@@ -1,18 +1,28 @@
-# OpenCode Skills Templates
+# AI Agent Skills Templates
 
-These are template skills for OpenCode. Copy them to your project's `.opencode/skills/` directory and customize as needed.
+These are template skills for AI coding agents. Copy them to your project's AI agent skills directory and customize as needed.
 
 ## Installation
 
-1. Create the skills directory in your project:
+1. Create the skills directory in your project for your AI agent:
 
 ```bash
+# For Claude
+mkdir -p .claude/skills
+
+# For OpenCode
 mkdir -p .opencode/skills
 ```
 
 2. Copy the skills you want:
 
 ```bash
+# For Claude
+cp templates/skills/dev.md .claude/skills/
+cp templates/skills/help.md .claude/skills/
+cp templates/skills/gitrules.md .claude/skills/
+
+# For OpenCode
 cp templates/skills/dev.md .opencode/skills/
 cp templates/skills/help.md .opencode/skills/
 cp templates/skills/gitrules.md .opencode/skills/
@@ -44,9 +54,9 @@ cp templates/skills/gitrules.md .opencode/skills/
 - Generally keep as-is (safety rules are universal)
 - Add project-specific branch protection rules if needed
 
-## Usage with OpenCode
+## Usage with AI Agents
 
-Once installed, OpenCode will automatically use these skills when working in your project. You can also reference them explicitly:
+Once installed, your AI agent (Claude, OpenCode, etc.) will automatically use these skills when working in your project. You can also reference them explicitly:
 
 ```
 Use the dev skill for this task
@@ -55,5 +65,4 @@ Follow gitrules before any git operation
 
 ## References
 
-- OpenCode documentation: https://opencode.ai/docs
 - Convex documentation: https://docs.convex.dev/

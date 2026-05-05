@@ -7,6 +7,7 @@ Brief description of each file in the repository.
 | File              | Description                                                      |
 | ----------------- | ---------------------------------------------------------------- |
 | `AGENTS.md`       | Agent context with Convex docs index and retrieval-led reasoning |
+| `CLAUDE.md`      | Claude project context (symlink to agents.md)                    |
 | `OPENCODE.md`    | OpenCode project context (mirrors AGENTS.md)                     |
 | `CONTRIBUTING.md` | Contribution guidelines                                          |
 | `GEMINI.md`       | Gemini CLI integration with llms.txt reference                   |
@@ -51,15 +52,28 @@ Templates for developers to copy when forking.
 
 | File                 | Description                                  |
 | -------------------- | -------------------------------------------- |
-| `OPENCODE.md`       | Project context template for Convex projects |
+| `CLAUDE.md`         | Project context template for Claude          |
+| `OPENCODE.md`       | Project context template for OpenCode        |
 | `skills/README.md`   | Installation guide for skill templates       |
 | `skills/dev.md`      | Full-stack development practices template    |
 | `skills/help.md`     | Problem-solving methodology template         |
 | `skills/gitrules.md` | Git safety protocols template                |
 
+## Claude Skills Directory (`.claude/skills/`)
+
+Active Claude skills for this repository (if using Claude).
+
+| File          | Description                       |
+| ------------- | --------------------------------- |
+| `convex.md`   | Convex-specific coding guidelines |
+| `dev.md`      | Full-stack development practices  |
+| `gitrules.md` | Git safety protocols              |
+| `help.md`     | Problem-solving methodology       |
+| `write.md`    | Writing style guide               |
+
 ## OpenCode Skills Directory (`.opencode/skills/`)
 
-Active OpenCode skills for this repository.
+Active OpenCode skills for this repository (if using OpenCode).
 
 | File          | Description                       |
 | ------------- | --------------------------------- |

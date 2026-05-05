@@ -1,7 +1,8 @@
 # Development files
 .cursor/
-.opencode/
+.claude/
 .claude-plugin/
+.opencode/
 prds/
 
 # Git

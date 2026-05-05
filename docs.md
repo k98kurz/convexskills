@@ -15,6 +15,7 @@ Quick reference to all documentation in this repository.
 | Document | Purpose |
 |----------|---------|
 | [AGENTS.md](AGENTS.md) | Agent skills specification for AI coding agents |
+| [CLAUDE.md](CLAUDE.md) | Claude project context |
 | [OPENCODE.md](OPENCODE.md) | OpenCode project context |
 | [GEMINI.md](GEMINI.md) | Gemini CLI integration |
 
@@ -43,8 +44,9 @@ Templates for developers to copy when starting new projects or forking.
 
 | Template | Purpose |
 |----------|---------|
-| [templates/OPENCODE.md](templates/OPENCODE.md) | Project context template for Convex projects |
-| [templates/skills/](templates/skills/) | OpenCode skills templates |
+| [templates/CLAUDE.md](templates/CLAUDE.md) | Project context template for Claude |
+| [templates/OPENCODE.md](templates/OPENCODE.md) | Project context template for OpenCode |
+| [templates/skills/](templates/skills/) | AI agent skills templates |
 
 ### Skill Templates
 

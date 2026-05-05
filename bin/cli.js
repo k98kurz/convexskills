@@ -33,6 +33,7 @@ const SKILLS = {
 };
 
 const TARGET_ALIASES = new Map([
+  ["claude", ".claude/skills"],
   ["opencode", ".opencode/skills"],
   ["codex", ".codex/skills"],
   ["agents", ".agents/skills"],
@@ -47,15 +48,16 @@ USAGE:
 
 COMMANDS:
   list                    List all available skills
-  install <skill>         Install a skill to .opencode/skills/
-  install-all             Install all skills to .opencode/skills/
+  install <skill>         Install a skill to AI agent skills directory
+  install-all             Install all skills to AI agent skills directory
   install-templates       Install template files to your project
+                          (use --target to specify agents: claude, opencode, codex, agents, all, *)
   path <skill>            Print the path to a skill file
   show <skill>            Print a skill's content
 
 OPTIONS:
   --dir <path>            Target directory (default: current directory)
-  --target <name|path>     Install target: opencode, codex, agents, or a path
+  --target <name|path>     Install target: claude, opencode, codex, agents, or a path
   --link                  Symlink SKILL.md instead of copying
   --help, -h              Show this help message
 
@@ -63,10 +65,16 @@ EXAMPLES:
   convex-skills list
   convex-skills install convex-best-practices
   convex-skills install-all
+  convex-skills install-all --target claude
+  convex-skills install-all --target opencode
   convex-skills install-all --target agents
   convex-skills install convex-functions --target .agents/skills
   convex-skills install convex-best-practices --target codex --link
   convex-skills install-templates
+  convex-skills install-templates --target claude
+  convex-skills install-templates --target opencode
+  convex-skills install-templates --target claude,opencode
+  convex-skills install-templates --target all
   convex-skills show convex-functions
 
 AVAILABLE SKILLS:
@@ -92,7 +100,20 @@ function ensureDir(dirPath) {
 
 function resolveTargetSkillsDir(targetDir, target) {
   if (!target) {
-    return join(targetDir, ".opencode", "skills");
+    // Intelligent default: check if .opencode exists, otherwise default to .claude
+    const opencodeDir = join(targetDir, ".opencode");
+    const claudeDir = join(targetDir, ".claude");
+
+    const result = existsSync(opencodeDir)
+      ? join(targetDir, ".opencode", "skills")
+      : join(targetDir, ".claude", "skills");
+
+    const reason = existsSync(opencodeDir)
+      ? "found existing .opencode directory"
+      : "no .opencode directory found";
+
+    console.log(`Using default target: ${result} (${reason})`);
+    return result;
   }
 
   const alias = TARGET_ALIASES.get(target);
@@ -147,42 +168,123 @@ function installAllSkills(targetSkillsDir, useSymlink) {
   );
 }
 
-function installTemplates(targetDir) {
+function installSkillTemplatesToDir(
+  targetDir,
+  skillTemplatesDir,
+  targetName,
+) {
+  if (!existsSync(skillTemplatesDir)) {
+    return;
+  }
+
+  const templates = readdirSync(skillTemplatesDir).filter((f) =>
+    f.endsWith(".md"),
+  );
+
+  ensureDir(targetDir);
+  templates.forEach((template) => {
+    const src = join(skillTemplatesDir, template);
+    const dest = join(targetDir, template);
+    if (!existsSync(dest)) {
+      copyFileSync(src, dest);
+      console.log(`Installed template to ${targetName}: ${template}`);
+    } else {
+      console.log(`Skipping ${template} in ${targetName} (already exists)`);
+    }
+  });
+}
+
+function installTemplates(targetDir, target = null) {
   const templatesDir = join(packageRoot, "templates");
 
-  // Install OPENCODE.md template
-  const opencodeTemplate = join(templatesDir, "OPENCODE.md");
-  if (existsSync(opencodeTemplate)) {
-    const targetOpencode = join(targetDir, "OPENCODE.md");
-    if (!existsSync(targetOpencode)) {
-      copyFileSync(opencodeTemplate, targetOpencode);
-      console.log(`Installed OPENCODE.md template`);
-    } else {
-      console.log(`Skipping OPENCODE.md (already exists)`);
+  // Parse target specification (supports CSV, "all", or "*")
+  let targets = [];
+  if (!target) {
+    // Default to all supported targets for backward compatibility
+    targets = ["claude", "opencode"];
+  } else if (target === "all" || target === "*") {
+    targets = Array.from(TARGET_ALIASES.keys());
+  } else {
+    targets = target.split(",").map((t) => t.trim());
+  }
+
+  // Validate targets
+  const invalidTargets = targets.filter((t) => !TARGET_ALIASES.has(t));
+  if (invalidTargets.length > 0) {
+    console.error(
+      `Error: Invalid target(s): ${invalidTargets.join(", ")}`,
+    );
+    console.error(
+      `Valid targets are: ${Array.from(TARGET_ALIASES.keys()).join(", ")}`,
+    );
+    process.exit(1);
+  }
+
+  // Determine which agents to install templates for
+  const installClaude = targets.includes("claude");
+  const installOpencode = targets.includes("opencode");
+
+  // Install CLAUDE.md template (if needed)
+  if (installClaude) {
+    const claudeTemplate = join(templatesDir, "CLAUDE.md");
+    if (existsSync(claudeTemplate)) {
+      const targetClaude = join(targetDir, "CLAUDE.md");
+      if (!existsSync(targetClaude)) {
+        copyFileSync(claudeTemplate, targetClaude);
+        console.log(`Installed CLAUDE.md template`);
+      } else {
+        console.log(`Skipping CLAUDE.md (already exists)`);
+      }
     }
   }
 
-  // Install skill templates
-  const skillTemplatesDir = join(templatesDir, "skills");
-  if (existsSync(skillTemplatesDir)) {
-    const templates = readdirSync(skillTemplatesDir).filter((f) =>
-      f.endsWith(".md"),
-    );
-    const targetSkillsDir = join(targetDir, ".opencode", "skills");
-
-    ensureDir(targetSkillsDir);
-
-    templates.forEach((template) => {
-      const src = join(skillTemplatesDir, template);
-      const dest = join(targetSkillsDir, template);
-      if (!existsSync(dest)) {
-        copyFileSync(src, dest);
-        console.log(`Installed template: ${template}`);
+  // Install OPENCODE.md template (if needed)
+  if (installOpencode) {
+    const opencodeTemplate = join(templatesDir, "OPENCODE.md");
+    if (existsSync(opencodeTemplate)) {
+      const targetOpencode = join(targetDir, "OPENCODE.md");
+      if (!existsSync(targetOpencode)) {
+        copyFileSync(opencodeTemplate, targetOpencode);
+        console.log(`Installed OPENCODE.md template`);
       } else {
-        console.log(`Skipping ${template} (already exists)`);
+        console.log(`Skipping OPENCODE.md (already exists)`);
       }
-    });
+    }
   }
+
+  // Install skill templates to specified targets
+  const skillTemplatesDir = join(templatesDir, "skills");
+
+  if (installClaude) {
+    const claudeSkillsDir = join(targetDir, ".claude", "skills");
+    installSkillTemplatesToDir(
+      claudeSkillsDir,
+      skillTemplatesDir,
+      ".claude/skills",
+    );
+  }
+
+  if (installOpencode) {
+    const opencodeSkillsDir = join(targetDir, ".opencode", "skills");
+    installSkillTemplatesToDir(
+      opencodeSkillsDir,
+      skillTemplatesDir,
+      ".opencode/skills",
+    );
+  }
+
+  // Install skill templates to other targets (codex, agents, etc.)
+  targets.forEach((t) => {
+    if (t !== "claude" && t !== "opencode") {
+      const alias = TARGET_ALIASES.get(t);
+      const targetSkillsDir = join(targetDir, alias);
+      installSkillTemplatesToDir(
+        targetSkillsDir,
+        skillTemplatesDir,
+        alias,
+      );
+    }
+  });
 
   console.log("\nDone!");
 }
@@ -255,7 +357,7 @@ switch (command) {
     installAllSkills(targetSkillsDir, useSymlink);
     break;
   case "install-templates":
-    installTemplates(targetDir);
+    installTemplates(targetDir, target);
     break;
   case "show":
     if (!arg) {

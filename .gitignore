@@ -23,8 +23,9 @@ Thumbs.db
 *.swo
 
 # Local config folders (not tracked)
-.opencode/
+.claude/
 .cursor/
+.opencode/
 
 # Local task tracking
 task.md
